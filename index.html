@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>GSMS - Grocery Store Management System</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta name="csrf-token" content="kmapods5wQ5L1hn7rcR9OPst7EsN0gC7SrHh3m9K"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/style.css?v=1.0">
+        <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+        <link rel="stylesheet" href="css/custom.css?v=1.3.3">
+        <style>
+            body {
+                background-color: #f8f9fa;
+                font-family: 'Roboto', sans-serif;
+            }
+            .header {
+                background-color: #007bff;
+                color: white;
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            .breadcrumb a {
+                color: white;
+                font-size: 18px;
+                margin-right: 15px;
+                transition: 0.3s;
+            }
+            .breadcrumb a:hover {
+                color: #ffcc00;
+            }
+            .btn-primary {
+                background-color: #007bff;
+                border: none;
+                transition: 0.3s;
+            }
+            .btn-primary:hover {
+                background-color: #0056b3;
+            }
+            .table {
+                background-color: white;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container mt-4">
+            <div class="header">
+                <button class="btn btn-light show-sidebar">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="zmdi zmdi-view-dashboard zmdi-hc-fw" title="Orders"></i></a>
+                    <a href="manage-product.html"><i class="zmdi zmdi-assignment zmdi-hc-fw" title="Products"></i></a>
+                </div>
+            </div>
+            <div class="right content-page">
+                <div class="body content rows">
+                    <form class="form-horizontal">
+                        <div class="box-info full p-4 bg-white rounded shadow-sm">
+                            <h2 class="text-primary">Grocery Store Management System</h2>
+                            <div class="panel-body pt-0">
+                                <div class="row mb-4">
+                                    <div class="col-sm-12 text-right">
+                                        <a href="order.html" class="btn btn-sm btn-primary ml-3">New Order</a>
+                                        <a href="manage-product.html" class="btn btn-sm btn-primary">Manage Products</a>
+                                    </div>
+                                </div>
+                                <table class="table table-bordered">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Order Number</th>
+                                            <th>Customer Name</th>
+                                            <th>Total Cost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data will be dynamically inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal fade-scale" id="myModal" role="dialog" data-backdrop="static">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body text-center">
+                            <img src="https://demo.test.cloint.com/assets/images/spinner.gif" width="40" style="margin: 60px auto;" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="js/packages/jquery.min.js"></script>
+        <script src="js/custom/common.js"></script>
+        <script src="js/custom/dashboard.js"></script>
+    </body>
+</html>

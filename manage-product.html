@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GSMS - Grocery Store Management System</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.3">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn-danger {
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <header class="d-flex justify-content-between align-items-center p-3 mb-3 bg-primary text-white rounded">
+        <h2>Grocery Store Management System</h2>
+        <button class="btn btn-light" id="sidebarToggle"><i class="fa fa-bars"></i></button>
+    </header>
+    
+    <div class="row">
+        <aside class="col-md-3 bg-white p-3 shadow-sm rounded" id="sidebar">
+            <nav class="nav flex-column">
+                <a href="index.html" class="nav-link text-dark"><i class="fas fa-home me-2"></i>Dashboard</a>
+                <a href="manage-product.html" class="nav-link text-dark"><i class="fas fa-box-open me-2"></i>Manage Products</a>
+                <a href="order.html" class="nav-link text-dark"><i class="fas fa-shopping-cart me-2"></i>New Order</a>
+            </nav>
+        </aside>
+        
+        <main class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5>Manage Products</h5>
+                </div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#productModal">
+                        <i class="fa fa-plus"></i> Add New Product
+                    </button>
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Name</th>
+                                <th>Unit</th>
+                                <th>Price Per Unit</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- Product details will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Add New Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Unit</label>
+                        <select class="form-control" name="uoms" id="uoms" required>
+                            <option value="kg">kg</option>
+                            <option value="each">each</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price Per Unit</label>
+                        <input type="number" class="form-control" name="price" id="price" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="saveProduct">Save Product</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+    let products = [
+        { name: "Rice", unit: "kg", price: 25 },
+        { name: "Moong Daal", unit: "kg", price: 100 },
+        { name: "Apple", unit: "kg", price: 300 },
+        { name: "Okra", unit: "kg", price: 20 },
+        { name: "Potatoes", unit: "kg", price: 10 },
+        { name: "Spinach", unit: "kg", price: 34.5 },
+        { name: "Toothpaste", unit: "each", price: 30 }
+    ];
+
+    function loadProducts() {
+        const tableBody = document.getElementById("productTableBody");
+        tableBody.innerHTML = "";
+        products.forEach((product, index) => {
+            let row = `<tr>
+                <td>${product.name}</td>
+                <td>${product.unit}</td>
+                <td>${product.price}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${index})"><i class="fa fa-trash"></i> Delete</button></td>
+            </tr>`;
+            tableBody.innerHTML += row;
+        });
+    }
+
+    function deleteProduct(index) {
+        products.splice(index, 1);
+        loadProducts();
+    }
+
+    document.getElementById("saveProduct").addEventListener("click", function() {
+        let name = document.getElementById("name").value;
+        let unit = document.getElementById("uoms").value;
+        let price = document.getElementById("price").value;
+
+        if (name && unit && price) {
+            products.push({ name, unit, price });
+            loadProducts();
+            document.getElementById("productForm").reset();
+            var modalElement = document.getElementById("productModal");
+            var modal = bootstrap.Modal.getInstance(modalElement);
+            modal.hide();
+        }
+    });
+
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('d-none');
+    });
+
+    document.addEventListener("DOMContentLoaded", loadProducts);
+</script>
+</body>
+</html>
